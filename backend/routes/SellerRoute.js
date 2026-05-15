@@ -1,0 +1,16 @@
+import express from "express";
+
+import authSeller from "../middleware/authSeller.js";
+import {
+  isSellerAuth,
+  sellerLogin,
+  sellerLogout,
+} from "../controller/SellerController.js";
+
+const sellerRouter = express.Router();
+
+sellerRouter.post("/login", sellerLogin);
+sellerRouter.get("/is-auth", authSeller, isSellerAuth);
+sellerRouter.get("/logout", authSeller, sellerLogout);
+
+export default sellerRouter;
